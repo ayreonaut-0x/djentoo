@@ -5,7 +5,7 @@ EAPI=8
 ETYPE="sources"
 EXTRAVERSION="-gencachy"
 K_NOSETEXTRAVERSION=1
-K_GENPATCHES_VER="7"
+K_GENPATCHES_VER="9"
 K_WANT_GENPATCHES="base extras"
 K_NO_VERSION_CHECK=0
 K_SECURITY_UNSUPPORTED=1
@@ -15,7 +15,7 @@ detect_version
 detect_arch
 
 CACHYOS_RELEASE="${OKV}-2"
-CACHYOS_COMMIT="664442dd1a913ef8838453828d26ae13b2e7334d"
+CACHYOS_COMMIT="0551280ade71e606d7df08ca56e4af83c0daf9e5"
 CACHYOS_VERSION="${KV_MAJOR}.${KV_MINOR}-${CACHYOS_COMMIT}"
 CACHYOS_SRC_URI="https://github.com/CachyOS/linux/releases/download/cachyos-${CACHYOS_RELEASE}/cachyos-${CACHYOS_RELEASE}.tar.gz"
 CACHYOS_PATCH_URI="https://raw.githubusercontent.com/cachyos/kernel-patches/${CACHYOS_COMMIT}/${KV_MAJOR}.${KV_MINOR}"
@@ -65,9 +65,9 @@ src_unpack() {
 src_prepare() {
 	local plist=()
 
-	use bore  && plist+=("${DISTDIR}/0001-bore-cachy-${CACHYOS_VERSION}.patch")
-	use prjc  && plist+=("${DISTDIR}/0001-prjc-cachy-${CACHYOS_VERSION}.patch")
-	use aufs  && plist+=("${DISTDIR}/0001-aufs-${CACHYOS_VERSION}.patch")
+	use bore && plist+=("${DISTDIR}/0001-bore-cachy-${CACHYOS_VERSION}.patch")
+	use prjc && plist+=("${DISTDIR}/0001-prjc-cachy-${CACHYOS_VERSION}.patch")
+	use aufs && plist+=("${DISTDIR}/0001-aufs-${CACHYOS_VERSION}.patch")
 
 	plist+=(
 		"${WORKDIR}/1510_fs-enable-link-security-restrictions-by-default.patch"
@@ -75,7 +75,6 @@ src_prepare() {
 		"${WORKDIR}/1710_x86-tools-vdso2c.patch"
 		"${WORKDIR}/1715_x86-cpu-amd-avoid-printing-reset-reasons-on-Xen-domU.patch"
 		"${WORKDIR}/1730_parisc-Disable-prctl.patch"
-		"${WORKDIR}/2000_BT-Check-key-sizes-only-if-Secure-Simple-Pairing-enabled.patch"
 		"${WORKDIR}/2050_sctp-sendmsg-slept-free-fix.patch"
 		"${WORKDIR}/2400_mt7921_fix-arr-indx-oob-in-mt7921-load-clc.patch"
 		"${WORKDIR}/2901_permit-menuconfig-sorting.patch"
